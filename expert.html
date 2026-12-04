@@ -11,11 +11,11 @@
 </style></head>
 <body><div class="shell">
 <aside class="side"><div class="brand">سوییچ به سوییچ<small>پنل کارشناس خودرو</small></div>
-<nav class="nav"><button class="active" data-tab="work">پرونده‌های کارشناسی</button><button data-tab="report">گزارش‌های ذخیره‌شده</button></nav>
+<nav class="nav"><button class="active" data-tab="work">پرونده‌های کارشناسی</button><button data-tab="report">گزارش‌های ذخیره‌شده</button><a href="admin.html" style="display:block;text-decoration:none;color:#dce7f7;padding:12px;border:1px solid #29415f;border-radius:10px">پنل مدیریت</a><a href="index.html" style="display:block;text-decoration:none;color:#dce7f7;padding:12px;border:1px solid #29415f;border-radius:10px">سایت مشتری</a></nav>
 <p>سرعت، امنیت، شفافیت<br>نسخه اولیه پنل کارشناسی</p></aside>
 <main class="main">
-<header class="top"><div><div class="eyebrow">واحد کارشناسی خودرو</div><h1>پنل کارشناس</h1><div class="muted">مشاهده درخواست‌ها، ثبت بازدید و آماده‌سازی گزارش کارشناسی</div></div><div class="tag">نسخه اولیه</div></header>
-<div class="notice"><b>توجه:</b> این نسخه فعلاً اطلاعات را فقط در همین مرورگر ذخیره می‌کند. درخواست‌های سایت نیز فقط وقتی این پنل آن‌ها را می‌بیند که روی همان دستگاه و مرورگر ثبت شده باشند. ورود کارشناس و همگام‌سازی بین دستگاه‌ها هنوز فعال نیست.</div>
+<header class="top"><div><div class="eyebrow">واحد کارشناسی خودرو</div><h1>پنل کارشناس</h1><div class="muted">مشاهده درخواست‌ها، ثبت بازدید و آماده‌سازی گزارش کارشناسی</div></div><div><div class="tag">اتصال محلی فعال</div><button class="btn" type="button" onclick="load()" style="margin-top:8px">به‌روزرسانی پرونده‌ها</button></div></header>
+<div class="notice"><b>توجه:</b> این نسخه فعلاً اطلاعات را فقط در همین مرورگر ذخیره می‌کند. درخواست‌های سایت و تغییر وضعیت‌های مدیریت در همین مرورگر مشترک‌اند. این اطلاعات به دستگاه‌های دیگر منتقل نمی‌شوند و ورود کارشناس هنوز احراز هویت امن ندارد.</div>
 <section id="workTab">
 <div class="stats"><div class="stat"><span>کل درخواست‌ها</span><b id="totalCount">۰</b></div><div class="stat"><span>در انتظار کارشناسی</span><b id="pendingCount">۰</b></div><div class="stat"><span>گزارش ثبت‌شده</span><b id="doneCount">۰</b></div></div>
 <div class="columns"><section class="panel"><h2>فهرست پرونده‌ها</h2><div class="field"><input id="searchCase" placeholder="جست‌وجوی نام، موبایل یا کد پرونده"></div><div class="case-list" id="caseList" style="margin-top:12px"><div class="empty">در حال بارگذاری پرونده‌ها…</div></div></section>
@@ -52,6 +52,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fa=n=>Number(n||0).toLocaleString('fa-IR');
 function getReports(){try{return JSON.parse(localStorage.getItem(INS)||'[]')}catch(e){return[]}}
 function load(){try{requests=JSON.parse(localStorage.getItem(REQ)||'[]')}catch(e){requests=[]} $('totalCount').textContent=fa(requests.length);$('pendingCount').textContent=fa(requests.filter(x=>!getReports().some(r=>r.caseId===x.id)).length);$('doneCount').textContent=fa(getReports().length);renderCases();renderReports()}
+window.addEventListener('storage',e=>{if([REQ,INS].includes(e.key))load();});
 function renderCases(){const q=$('searchCase').value.trim().toLowerCase();const rows=requests.filter(r=>([r.id,r.firstName,r.lastName,r.phone].join(' ').toLowerCase()).includes(q));if(!rows.length){$('caseList').innerHTML='<div class="empty">پرونده‌ای پیدا نشد.<br>درخواست‌ها باید در همین مرورگر ثبت شده باشند.</div>';return}
 $('caseList').innerHTML=rows.map(r=>'<button class="case '+(selected===r.id?'selected':'')+'" data-id="'+esc(r.id)+'"><strong>'+esc((r.firstName||'')+' '+(r.lastName||''))+'</strong><small>'+esc(r.id)+'<br>'+esc(r.phone||'بدون شماره')+'<br>وضعیت: '+esc(r.status||'جدید')+'</small></button>').join('');
 document.querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>selectCase(b.dataset.id)))}
