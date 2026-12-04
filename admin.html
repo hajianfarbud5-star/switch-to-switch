@@ -26,7 +26,12 @@
   </nav>
   <div class="side-note">سرعت، امنیت، شفافیت<br>نسخه پیش‌نمایش رابط مدیریت</div>
 </aside>
-<main class="main">
+<section id="stwAuth" style="max-width:440px;margin:40px auto;padding:24px;background:#102238;border:1px solid #34516b;border-radius:16px;color:#fff">
+<h2>ورود مدیر پنل</h2><p>برای مشاهده اطلاعات مشتریان وارد شوید.</p>
+<input id="stwEmail" type="email" placeholder="ایمیل مدیر" autocomplete="username" style="width:100%;padding:12px;margin:6px 0">
+<input id="stwPassword" type="password" placeholder="رمز عبور" autocomplete="current-password" style="width:100%;padding:12px;margin:6px 0">
+<button id="stwLoginBtn" style="padding:12px 20px;margin-top:8px">ورود</button><button id="stwLogoutBtn" style="padding:12px 20px;margin:8px">خروج</button>
+<p id="stwAuthMsg" aria-live="polite"></p></section><main id="stwAdminMain" style="display:none" class="main">
   <header class="top">
     <div><div class="eyebrow">مدیریت سوییچ به سوییچ</div><h1 id="heading">نمای کلی</h1><div class="sub">مرکز پیگیری درخواست‌ها و عملیات مجموعه</div></div>
     <div class="tag">پیش‌نمایش — بدون اتصال به داده واقعی</div>
@@ -52,7 +57,7 @@
 
   <section class="page" id="requests"><div class="section">
     <div class="section-head"><h2>درخواست‌های مشتریان</h2><div class="tools"><input class="search" placeholder="جست‌وجوی نام یا شماره تماس" disabled><button class="filter" disabled>فیلتر وضعیت</button></div></div>
-    <div class="empty"><b>فهرست درخواست‌ها پس از اتصال سرور نمایش داده می‌شود</b>در این بخش درخواست‌های فروش، معاوضه و خرید به‌صورت ردیفی قرار می‌گیرند. با انتخاب هر ردیف، پرونده کامل و فضای ثبت یادداشت تیمی باز خواهد شد.</div>
+    <div id="stwRequests"><div class="empty">برای دریافت درخواست‌ها وارد پنل شوید.</div></div>
   </div></section>
 
   <section class="page" id="experts"><div class="section">
@@ -83,5 +88,34 @@ function openPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.go)));
 </script>
-</body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+let stwAdminClient=null, stwRequestRows=[];
+(function(){
+ const c=window.STW_SUPABASE_CONFIG||{};
+ const msg=document.getElementById('stwAuthMsg');
+ if(!window.supabase||!c.url||!c.publishableKey||c.publishableKey.includes('PASTE_')){msg.textContent='ابتدا آدرس و کلید عمومی را در supabase-config.js تنظیم کنید.';return;}
+ stwAdminClient=window.supabase.createClient(c.url,c.publishableKey);
+ stwAdminClient.auth.getSession().then(({data})=>{if(data.session)stwShowAdmin();});
+ document.getElementById('stwLoginBtn').addEventListener('click',async()=>{
+   msg.textContent='در حال ورود...';
+   const {error}=await stwAdminClient.auth.signInWithPassword({email:document.getElementById('stwEmail').value,password:document.getElementById('stwPassword').value});
+   if(error){msg.textContent='ورود انجام نشد: '+error.message;return;} stwShowAdmin();
+ });
+ document.getElementById('stwLogoutBtn').addEventListener('click',async()=>{await stwAdminClient.auth.signOut();document.getElementById('stwAdminMain').style.display='none';document.getElementById('stwAuth').style.display='block';});
+})();
+async function stwShowAdmin(){document.getElementById('stwAuth').style.display='none';document.getElementById('stwAdminMain').style.display='block';await stwLoadRequests();}
+async function stwLoadRequests(){
+ const box=document.getElementById('stwRequests');box.innerHTML='<div class="empty">در حال دریافت درخواست‌ها...</div>';
+ const {data,error}=await stwAdminClient.from('requests').select('*').order('created_at',{ascending:false}).limit(150);
+ if(error){box.innerHTML='<div class="empty">خطا در دریافت اطلاعات: '+stwEsc(error.message)+'</div>';return;}
+ stwRequestRows=data||[];
+ if(!stwRequestRows.length){box.innerHTML='<div class="empty">هنوز درخواست واقعی ثبت نشده است.</div>';return;}
+ box.innerHTML=stwRequestRows.map((r,i)=>'<article class="quick" style="display:block;margin:10px 0;padding:14px"><b>'+stwEsc(r.request_code||'')+' — '+stwEsc(r.request_type||'')+'</b><p>'+stwEsc((r.first_name||'')+' '+(r.last_name||''))+' | '+stwEsc(r.phone||'')+'</p><p>'+stwEsc(JSON.stringify(r.vehicles||[]))+'</p><label>وضعیت <select id="stwStatus'+i+'"><option>جدید</option><option>در حال کارشناسی</option><option>معامله داره انجام میشه</option><option>در حال عقد قرارداد</option><option>تسویه شد</option></select></label><button onclick="stwUpdateStatus('+i+')">ذخیره وضعیت</button></article>').join('');
+ stwRequestRows.forEach((r,i)=>{const el=document.getElementById('stwStatus'+i);if(el)el.value=r.status||'جدید';});
+}
+function stwEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function stwUpdateStatus(i){const r=stwRequestRows[i],status=document.getElementById('stwStatus'+i).value;const {error}=await stwAdminClient.from('requests').update({status}).eq('id',r.id);if(error){alert('ذخیره نشد: '+error.message);return;}alert('وضعیت پرونده به‌روزرسانی شد.');await stwLoadRequests();}
+</script></body>
 </html>
