@@ -129,6 +129,35 @@ footer{padding:28px 4%;display:flex;justify-content:space-between;align-items:ce
 .vehicle-wizard .custom-select{margin-top:7px}
 @media(max-width:560px){.vehicle-wizard{padding:12px}.vehicle-wizard-actions button{padding:10px 13px}}
 
+
+/* Premium navy and ice-blue refinement */
+:root{--bg:#071326;--panel:#0e2038;--gold:#8fc8ff;--gold2:#5aa7ed;--white:#f4f8ff;--muted:#a9bad0;--line:#29415f}
+body{background:#071326;color:#f4f8ff}
+header{background:linear-gradient(180deg,rgba(5,16,32,.97),rgba(5,16,32,.65),transparent);backdrop-filter:blur(12px)}
+.logo-mark{border-color:#8fc8ff;color:#8fc8ff;box-shadow:0 0 22px #4d9ce833}
+.logo span:last-child span{color:#8fc8ff}
+.outline{border-color:#6db7f7;color:#c5e5ff;background:rgba(20,54,88,.35)}
+.gold-btn{background:linear-gradient(135deg,#a8d8ff,#4e9fe9);color:#06172a;border:1px solid #b9e2ff;box-shadow:0 10px 28px #2f86ce30}
+.gold-btn:hover{background:linear-gradient(135deg,#d4edff,#78baf2);color:#06172a;transform:translateY(-2px)}
+.hero{background-color:#071326}
+.hero:after{content:"";position:absolute;inset:auto -10% -180px 25%;height:380px;background:radial-gradient(ellipse,#2377bd35,transparent 65%);pointer-events:none}
+.booking,.step,.testimonial-card,.cta{background:linear-gradient(145deg,#102744,#0b1c32);border:1px solid #294968;box-shadow:0 20px 55px #020a1533}
+.service-card{background:linear-gradient(145deg,#122b49,#0b1d34);border:1px solid #315477;color:#f4f8ff;border-radius:18px;transition:.25s}
+.service-card:hover,.service-card.featured{border-color:#83c6ff;box-shadow:0 12px 35px #2585c833}
+.benefit{background:#0d2038;border:1px solid #29415f;border-radius:16px}
+.testimonials{padding-top:55px;padding-bottom:75px}
+.testimonial-card{border-radius:20px;padding:24px;min-height:180px;position:relative;overflow:hidden}
+.testimonial-card:before{content:'“';position:absolute;left:18px;top:-28px;font-size:110px;color:#8fc8ff16;font-family:Georgia}
+.testimonial-card .stars{color:#9ed3ff;letter-spacing:4px}
+.testimonial-card p{color:#dbe9f8;line-height:2.1}
+.testimonial-card b{color:#fff}.testimonial-card small{color:#8fc8ff}
+#reviewForm{background:linear-gradient(145deg,#102744,#0b1c32)!important;border:1px solid #315477!important;border-radius:22px!important;box-shadow:0 20px 55px #020a1533}
+#reviewForm input,#reviewForm textarea,#reviewForm select{width:100%;margin-top:7px;background:#07172b;color:#f4f8ff;border:1px solid #315477;border-radius:12px;padding:13px}
+.account-tabs{display:flex;gap:8px;margin:18px 0}.account-tabs button{flex:1;padding:11px;border:1px solid #315477;border-radius:12px;background:#0b1d34;color:#dcecff}.account-tabs button.active{background:#8fc8ff;color:#06172a;border-color:#8fc8ff}
+.account-panel form label{display:block;margin:12px 0;color:#d8e8f8}.account-panel form input{display:block;width:100%;margin-top:6px;padding:13px;border-radius:11px;border:1px solid #315477;background:#07172b;color:#fff}
+.account-welcome,.account-request{padding:13px;margin:10px 0;border:1px solid #315477;border-radius:13px;background:#0a1c32}.account-request p{margin:5px 0;color:#a9c5df}
+.chat-bubble.user{background:#1d5b91;color:#fff}.chat-bubble.agent{background:#122b49;color:#eaf5ff}
+@media(max-width:700px){.testimonial-card{min-height:unset}.testimonials{padding-top:35px}}
 </style>
 
 <style>
@@ -595,7 +624,7 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
  function show(n){index=n;steps.forEach((s,i)=>s.classList.toggle('active',i===n));labels.forEach((l,i)=>l.classList.toggle('on',i<=n));progress.style.width=((n+1)/4*100)+'%';document.getElementById('back').style.visibility=n===0?'hidden':'visible';document.getElementById('next').textContent=n===3?'تأیید و ثبت نمایشی':'ادامه ←';document.getElementById('error').textContent='';if(n===3)summary();}
  function open(type){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('success').hidden=true;form.hidden=false;form.reset();if(type){const r=[...document.querySelectorAll('input[name="requestType"]')].find(x=>x.value===type);if(r)r.checked=true;}buildFields(selected()?.value);show(type?1:0);}
  function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
- document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{closeLogin();open(b.dataset.type||'');closeMenu();}));
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;e.preventDefault();closeLogin();open(b.dataset.type||'');closeMenu();});
  document.querySelectorAll('[data-type]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.type)));
  document.getElementById('close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();closeLogin();closeMenu();if(typeof closeSupport==='function')closeSupport();}});
@@ -629,14 +658,45 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
   }
  });
  document.getElementById('done').addEventListener('click',close);
- // Login dialog: UI only, deliberately no real authentication.
+ // Customer accounts (local demo only; not secure cross-device authentication).
  const login=document.getElementById('loginModal');
- function openLogin(){login.classList.add('open');login.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+ const ACCOUNTS='sts_customer_accounts_v1',ACTIVE='sts_demo_user',SUPPORT='sts_support_messages_v1';
+ const readLocal=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}};
+ const writeLocal=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+ const activePhone=()=>sessionStorage.getItem(ACTIVE)||'';
+ function openLogin(){login.classList.add('open');login.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';renderAccount();}
  function closeLogin(){login.classList.remove('open');login.setAttribute('aria-hidden','true');if(!modal.classList.contains('open'))document.body.style.overflow='';}
+ function accountTab(tab){document.getElementById('loginForm').hidden=tab!=='login';document.getElementById('registerForm').hidden=tab!=='register';document.querySelectorAll('[data-account-tab]').forEach(b=>b.classList.toggle('active',b.dataset.accountTab===tab));document.getElementById('accountResults').innerHTML='';}
+ document.querySelectorAll('[data-account-tab]').forEach(b=>b.addEventListener('click',()=>accountTab(b.dataset.accountTab)));
  document.querySelectorAll('[data-login]').forEach(b=>b.addEventListener('click',()=>{openLogin();closeMenu();}));
  document.querySelectorAll('[data-login-close]').forEach(b=>b.addEventListener('click',closeLogin));
  login.addEventListener('click',e=>{if(e.target===login)closeLogin();});
- document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();const phone=e.currentTarget.elements.namedItem('phone').value.trim(),out=document.getElementById('loginFeedback'),host=document.getElementById('accountResults');host.innerHTML='';if(!/^09\d{9}$/.test(phone)){out.textContent='شماره موبایل معتبر وارد کنید.';return;}const rows=JSON.parse(localStorage.getItem('sts_admin_requests_v1')||'[]').filter(x=>x.phone===phone);out.textContent=rows.length?'درخواست‌های مرتبط با این شماره:':'درخواستی با این شماره در این مرورگر پیدا نشد.';rows.forEach(x=>{const card=document.createElement('div');card.style.cssText='padding:14px;margin-top:10px;border:1px solid #444;border-radius:12px';const title=document.createElement('b');title.textContent=x.type+' · '+x.id;const state=document.createElement('p');state.textContent='وضعیت: '+(x.status||'جدید');card.append(title,state);host.appendChild(card);});});
+ document.getElementById('registerForm').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.currentTarget, name=f.elements.name.value.trim(), phone=f.elements.phone.value.trim(), password=f.elements.password.value, out=document.getElementById('registerFeedback');
+  if(!name||!/^09\d{9}$/.test(phone)||password.length<6){out.textContent='نام، شماره موبایل معتبر و رمز حداقل ۶ کاراکتری وارد کنید.';return;}
+  const rows=readLocal(ACCOUNTS);if(rows.some(x=>x.phone===phone)){out.textContent='با این شماره قبلاً حساب ساخته شده است؛ وارد شوید.';return;}
+  rows.push({name,phone,password,createdAt:new Date().toISOString()});writeLocal(ACCOUNTS,rows);sessionStorage.setItem(ACTIVE,phone);out.textContent='حساب شما ساخته شد.';accountTab('login');renderAccount();
+ });
+ document.getElementById('loginForm').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.currentTarget,phone=f.elements.phone.value.trim(),password=f.elements.password.value,out=document.getElementById('loginFeedback');
+  const user=readLocal(ACCOUNTS).find(x=>x.phone===phone&&x.password===password);
+  if(!/^09\d{9}$/.test(phone)||!user){out.textContent='شماره موبایل یا رمز عبور صحیح نیست.';return;}
+  sessionStorage.setItem(ACTIVE,phone);out.textContent='با موفقیت وارد شدید.';renderAccount();
+ });
+ function renderAccount(){
+  const phone=activePhone(),host=document.getElementById('accountResults');if(!phone)return;
+  const user=readLocal(ACCOUNTS).find(x=>x.phone===phone);if(!user)return;
+  document.getElementById('loginForm').hidden=true;document.getElementById('registerForm').hidden=true;
+  document.querySelector('.account-tabs').hidden=true;document.getElementById('loginTitle').textContent='سلام '+user.name;
+  host.innerHTML='<div class="account-welcome">حساب شما فعال است · '+phone+'</div><h3>درخواست‌های من</h3>';
+  const requests=readLocal('sts_admin_requests_v1').filter(x=>x.phone===phone);
+  if(!requests.length)host.insertAdjacentHTML('beforeend','<p class="demo-note">هنوز درخواستی ثبت نکرده‌اید.</p>');
+  requests.forEach(x=>{const card=document.createElement('div');card.className='account-request';const b=document.createElement('b');b.textContent=x.type+' · '+x.id;const p=document.createElement('p');p.textContent='وضعیت: '+(x.status||'جدید');card.append(b,p);host.append(card);});
+  const logout=document.createElement('button');logout.className='outline';logout.type='button';logout.textContent='خروج از حساب';logout.addEventListener('click',()=>{sessionStorage.removeItem(ACTIVE);document.getElementById('loginTitle').textContent='حساب کاربری شما';document.querySelector('.account-tabs').hidden=false;accountTab('login');});host.append(logout);
+ }
+ if(activePhone())renderAccount();
+ window.addEventListener('storage',e=>{if(['sts_admin_requests_v1',SUPPORT].includes(e.key)&&activePhone()&&login.classList.contains('open'))renderAccount();});
+
  // Mobile menu
  const menu=document.getElementById('mobileNav'),toggle=document.querySelector('.menu-toggle');
  function closeMenu(){menu.classList.remove('open');menu.setAttribute('aria-hidden','true');toggle?.setAttribute('aria-expanded','false');}
@@ -649,9 +709,9 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
  const chatWindow=document.getElementById('chatWindow');
  function openSupport(){
   supportModal.classList.add('open');supportModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
-  const activeUser=sessionStorage.getItem('sts_demo_user');
+  const activeUser=activePhone();
   phoneGate.hidden=!!activeUser;chatArea.hidden=!activeUser;
-  if(activeUser)document.getElementById('supportWelcome').textContent='حساب شما فعال است · '+activeUser;
+  if(activeUser){document.getElementById('supportWelcome').textContent='حساب شما فعال است · '+activeUser;renderSupportChat(activeUser);}
  }
  function closeSupport(){supportModal.classList.remove('open');supportModal.setAttribute('aria-hidden','true');if(!modal.classList.contains('open')&&!login.classList.contains('open'))document.body.style.overflow='';}
  document.getElementById('supportLauncher').addEventListener('click',openSupport);
@@ -660,12 +720,20 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
  document.getElementById('supportAccessForm').addEventListener('submit',e=>{
   e.preventDefault();const phone=e.currentTarget.phone.value.trim(),out=document.getElementById('supportAccessFeedback');
   if(!/^09\d{9}$/.test(phone)){out.textContent='لطفاً شماره موبایل معتبر وارد کنید.';return;}
-  sessionStorage.setItem('sts_demo_user',phone);phoneGate.hidden=true;chatArea.hidden=false;
-  document.getElementById('supportWelcome').textContent='گفتگو با شماره '+phone;
+  sessionStorage.setItem(ACTIVE,phone);phoneGate.hidden=true;chatArea.hidden=false;
+  document.getElementById('supportWelcome').textContent='گفتگو با شماره '+phone;renderSupportChat(phone);
  });
+ function renderSupportChat(phone){
+  const messages=readLocal(SUPPORT).filter(x=>x.phone===phone);chatWindow.innerHTML='';
+  if(!messages.length){const welcome=document.createElement('div');welcome.className='chat-bubble agent';welcome.textContent='سلام! پیام خود را بنویسید؛ تیم پشتیبانی در همین گفتگو پاسخ می‌دهد.';chatWindow.append(welcome);}
+  messages.forEach(m=>{const bubble=document.createElement('div');bubble.className='chat-bubble '+(m.role==='customer'?'user':'agent');bubble.textContent=(m.role==='admin'?'پشتیبانی: ':'')+m.text;chatWindow.append(bubble);});
+  chatWindow.scrollTop=chatWindow.scrollHeight;
+ }
  document.getElementById('supportChatForm').addEventListener('submit',e=>{
-  e.preventDefault();const input=e.currentTarget.message,msg=input.value.trim();if(!msg)return;
-  const bubble=document.createElement('div');bubble.className='chat-bubble user';bubble.textContent=msg;chatWindow.appendChild(bubble);input.value='';chatWindow.scrollTop=chatWindow.scrollHeight;
+  e.preventDefault();const input=e.currentTarget.message,msg=input.value.trim(),phone=activePhone();if(!msg||!phone){return;}
+  const user=readLocal(ACCOUNTS).find(x=>x.phone===phone);const rows=readLocal(SUPPORT);
+  rows.push({id:'MSG-'+Date.now(),phone,name:user?.name||phone,text:msg,role:'customer',createdAt:new Date().toISOString()});writeLocal(SUPPORT,rows);
+  input.value='';renderSupportChat(phone);
  });
  // Configure SUPPORT_PHONE with the business's real number to activate click-to-call.
  const SUPPORT_PHONE='';
@@ -750,11 +818,25 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
  </div>
 </div>
 <div class="login-overlay" id="loginModal" aria-hidden="true">
- <div class="login-panel" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+ <div class="login-panel account-panel" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <button class="dialog-close" type="button" data-login-close aria-label="بستن">×</button>
-  <div class="eyebrow">SWITCHTOSWITCH / ACCOUNT</div><h2 id="loginTitle">ورود به حساب کاربری</h2><p>برای ادامه، شماره موبایل و رمز عبور خود را وارد کنید.</p>
-  <form id="loginForm" novalidate><label>شماره موبایل ثبت‌شده<input name="phone" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx" required></label><p class="form-feedback" id="loginFeedback" aria-live="polite"></p><button class="gold-btn" type="submit">مشاهده وضعیت درخواست</button></form><div id="accountResults" aria-live="polite"></div><small class="demo-note">در این مرحله، وضعیت درخواست‌های ثبت‌شده روی همین مرورگر نمایش داده می‌شود؛ ورود پیامکی و دسترسی از دستگاه‌های دیگر با اتصال پایگاه داده فعال می‌شود.</small>
+  <div class="eyebrow">SWITCHTOSWITCH / ACCOUNT</div><h2 id="loginTitle">حساب کاربری شما</h2>
+  <div class="account-tabs"><button type="button" class="active" data-account-tab="login">ورود</button><button type="button" data-account-tab="register">ساخت حساب</button></div>
+  <form id="loginForm" novalidate>
+   <label>شماره موبایل<input name="phone" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx" required></label>
+   <label>رمز عبور<input name="password" type="password" minlength="6" placeholder="رمز عبور" required></label>
+   <p class="form-feedback" id="loginFeedback" aria-live="polite"></p>
+   <button class="gold-btn" type="submit">ورود به حساب</button>
+  </form>
+  <form id="registerForm" hidden novalidate>
+   <label>نام و نام خانوادگی<input name="name" maxlength="80" placeholder="نام شما" required></label>
+   <label>شماره موبایل<input name="phone" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx" required></label>
+   <label>رمز عبور<input name="password" type="password" minlength="6" placeholder="حداقل ۶ کاراکتر" required></label>
+   <p class="form-feedback" id="registerFeedback" aria-live="polite"></p>
+   <button class="gold-btn" type="submit">ساخت حساب کاربری</button>
+  </form>
+  <div id="accountResults" aria-live="polite"></div>
+  <small class="demo-note">این نسخه آزمایشی است؛ اطلاعات حساب فقط در همین مرورگر ذخیره می‌شود و هنوز ورود امن یا بازیابی رمز پیامکی فعال نیست.</small>
  </div>
 </div>
-
 </body></html>
