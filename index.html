@@ -602,7 +602,7 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
  document.querySelectorAll('input[name="requestType"]').forEach(r=>r.addEventListener('change',()=>buildFields(r.value)));
  function summary(){const values=[['نوع درخواست',selected()?.value||'—'],['نام',document.getElementById('first').value+' '+document.getElementById('last').value],['شماره همراه',document.getElementById('phone').value],...vehicleValues()];document.getElementById('summary').innerHTML=values.map(([k,v])=>'<div><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('');}
  document.getElementById('back').addEventListener('click',()=>{if(index>0)show(index-1);});
- document.getElementById('next').addEventListener('click',()=>{
+ document.getElementById('next').addEventListener('click',async()=>{
   const error=document.getElementById('error');
   if(index===0&&!selected()){error.textContent='لطفاً یکی از سه نوع درخواست را انتخاب کنید.';return;}
   if(index===0){buildFields(selected().value);}
@@ -620,12 +620,16 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
     createdAt:new Date().toISOString()
    };
    try{
-    const key='sts_admin_requests_v1';
-    const rows=JSON.parse(localStorage.getItem(key)||'[]');
-    rows.unshift(record);
-    localStorage.setItem(key,JSON.stringify(rows));
-   }catch(err){console.warn('ذخیره محلی درخواست ممکن نشد',err);}
-   form.hidden=true;document.getElementById('success').hidden=false;
+    if(!window.stwSupabase) throw new Error('اتصال پایگاه داده تنظیم نشده است.');
+    const {error}=await window.stwSupabase.from('requests').insert({
+      request_code:record.id, request_type:record.type,
+      first_name:record.firstName, last_name:record.lastName,
+      phone:record.phone, vehicles:record.vehicles,
+      status:record.status, created_at:record.createdAt
+    });
+    if(error) throw error;
+    form.hidden=true;document.getElementById('success').hidden=false;
+   }catch(err){console.error(err);document.getElementById('error').textContent='ثبت درخواست انجام نشد. لطفاً چند دقیقه بعد دوباره تلاش کنید.';}
   }
  });
  document.getElementById('done').addEventListener('click',close);
@@ -755,4 +759,13 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
   <form id="loginForm" novalidate><label>شماره موبایل ثبت‌شده<input name="phone" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx" required></label><p class="form-feedback" id="loginFeedback" aria-live="polite"></p><button class="gold-btn" type="submit">مشاهده وضعیت درخواست</button></form><div id="accountResults" aria-live="polite"></div><small class="demo-note">در این مرحله، وضعیت درخواست‌های ثبت‌شده روی همین مرورگر نمایش داده می‌شود؛ ورود پیامکی و دسترسی از دستگاه‌های دیگر با اتصال پایگاه داده فعال می‌شود.</small>
  </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+(function(){
+ const c=window.STW_SUPABASE_CONFIG||{};
+ if(window.supabase&&c.url&&c.publishableKey&&!c.publishableKey.includes('PASTE_'))
+   window.stwSupabase=window.supabase.createClient(c.url,c.publishableKey);
+})();
+</script>
 </body></html>
