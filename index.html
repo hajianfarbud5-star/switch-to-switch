@@ -341,11 +341,14 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
 <section class="cta" id="contact"><h2>آماده‌ای شروع کنیم؟</h2><p>نوع درخواستت را انتخاب کن؛ ادامه مسیر را با هم پیش می‌بریم.</p><button class="gold-btn" data-open>شروع رزرو ↙</button></section>
 <section class="testimonials wrap" id="testimonials">
  <div class="section-title"><div class="eyebrow">صدای همراهان ما</div><h2>تجربه مشتریان از Switchtoswitch</h2><p>نظر و تجربه‌تان را با ما به اشتراک بگذارید.</p></div>
- <div class="testimonial-grid">
-  <article class="testimonial-card"><div class="stars" aria-label="۵ از ۵">★★★★★</div><p>«فرآیند درخواست ساده و شفاف بود و از ابتدا می‌دانستم قدم بعدی چیست.»</p><div class="reviewer"><span class="avatar">م</span><div><b>مهدی رضایی</b><small>نمونه نمایشی · فروش خودرو</small></div></div></article>
-  <article class="testimonial-card"><div class="stars" aria-label="۵ از ۵">★★★★★</div><p>«هماهنگی‌ها منظم بود و برای بررسی گزینه‌های معاوضه راهنمایی خوبی گرفتم.»</p><div class="reviewer"><span class="avatar">س</span><div><b>سارا احمدی</b><small>نمونه نمایشی · معاوضه خودرو</small></div></div></article>
-  <article class="testimonial-card"><div class="stars" aria-label="۴ از ۵">★★★★☆</div><p>«ثبت درخواست خرید زمان زیادی نگرفت؛ تجربه کاربری سایت هم دلنشین بود.»</p><div class="reviewer"><span class="avatar">ع</span><div><b>علی محمدی</b><small>نمونه نمایشی · خرید خودرو</small></div></div></article>
- </div>
+ <div class="testimonial-grid" id="approvedReviews"></div>
+ <form id="reviewForm" style="max-width:720px;margin:34px auto 0;padding:24px;border:1px solid #393126;border-radius:18px;background:#151515">
+  <h3 style="margin-top:0">ثبت نظر شما</h3>
+  <label>نام شما<input name="name" required maxlength="60" placeholder="نام و نام خانوادگی"></label>
+  <label>نوع تجربه<select name="type"><option>خرید خودرو</option><option>فروش خودرو</option><option>معاوضه خودرو</option></select></label>
+  <label>نظر شما<textarea name="message" required maxlength="600" rows="4" placeholder="متن نظر..."></textarea></label>
+  <button class="gold-btn" type="submit">ارسال نظر برای بررسی</button><p id="reviewFeedback" aria-live="polite"></p>
+ </form>
 </section>
 
 </main>
@@ -590,7 +593,7 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
   const details=fieldHost.querySelector('#details');if(details?.value)result.push(['توضیحات تکمیلی',details.value]);return result;
  }
  function show(n){index=n;steps.forEach((s,i)=>s.classList.toggle('active',i===n));labels.forEach((l,i)=>l.classList.toggle('on',i<=n));progress.style.width=((n+1)/4*100)+'%';document.getElementById('back').style.visibility=n===0?'hidden':'visible';document.getElementById('next').textContent=n===3?'تأیید و ثبت نمایشی':'ادامه ←';document.getElementById('error').textContent='';if(n===3)summary();}
- function open(type){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('success').hidden=true;form.hidden=false;form.reset();if(type){const r=[...document.querySelectorAll('input[name="requestType"]')].find(x=>x.value===type);if(r)r.checked=true;}buildFields(selected()?.value);show(0);}
+ function open(type){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('success').hidden=true;form.hidden=false;form.reset();if(type){const r=[...document.querySelectorAll('input[name="requestType"]')].find(x=>x.value===type);if(r)r.checked=true;}buildFields(selected()?.value);show(type?1:0);}
  function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
  document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{closeLogin();open(b.dataset.type||'');closeMenu();}));
  document.querySelectorAll('[data-type]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.type)));
@@ -633,7 +636,7 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
  document.querySelectorAll('[data-login]').forEach(b=>b.addEventListener('click',()=>{openLogin();closeMenu();}));
  document.querySelectorAll('[data-login-close]').forEach(b=>b.addEventListener('click',closeLogin));
  login.addEventListener('click',e=>{if(e.target===login)closeLogin();});
- document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();const phone=e.currentTarget.elements.namedItem('phone').value.trim(),out=document.getElementById('loginFeedback'),host=document.getElementById('accountResults');host.innerHTML='';if(!/^09\\d{9}$/.test(phone)){out.textContent='شماره موبایل معتبر وارد کنید.';return;}const rows=JSON.parse(localStorage.getItem('sts_admin_requests_v1')||'[]').filter(x=>x.phone===phone);out.textContent=rows.length?'درخواست‌های مرتبط با این شماره:':'درخواستی با این شماره در این مرورگر پیدا نشد.';rows.forEach(x=>{const card=document.createElement('div');card.style.cssText='padding:14px;margin-top:10px;border:1px solid #444;border-radius:12px';const title=document.createElement('b');title.textContent=x.type+' · '+x.id;const state=document.createElement('p');state.textContent='وضعیت: '+(x.status||'جدید');card.append(title,state);host.appendChild(card);});});\n // Mobile menu
+ document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();const phone=e.currentTarget.elements.namedItem('phone').value.trim(),out=document.getElementById('loginFeedback'),host=document.getElementById('accountResults');host.innerHTML='';if(!/^09\d{9}$/.test(phone)){out.textContent='شماره موبایل معتبر وارد کنید.';return;}const rows=JSON.parse(localStorage.getItem('sts_admin_requests_v1')||'[]').filter(x=>x.phone===phone);out.textContent=rows.length?'درخواست‌های مرتبط با این شماره:':'درخواستی با این شماره در این مرورگر پیدا نشد.';rows.forEach(x=>{const card=document.createElement('div');card.style.cssText='padding:14px;margin-top:10px;border:1px solid #444;border-radius:12px';const title=document.createElement('b');title.textContent=x.type+' · '+x.id;const state=document.createElement('p');state.textContent='وضعیت: '+(x.status||'جدید');card.append(title,state);host.appendChild(card);});});\n // Mobile menu
  const menu=document.getElementById('mobileNav'),toggle=document.querySelector('.menu-toggle');
  function closeMenu(){menu.classList.remove('open');menu.setAttribute('aria-hidden','true');toggle?.setAttribute('aria-expanded','false');}
  toggle?.addEventListener('click',()=>{const open=!menu.classList.contains('open');menu.classList.toggle('open',open);menu.setAttribute('aria-hidden',String(!open));toggle.setAttribute('aria-expanded',String(open));});
@@ -705,6 +708,9 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
  const closeWithFocus=()=>{originalClose();lastOpener?.focus?.();};
  document.getElementById('done').addEventListener('click',()=>setTimeout(()=>lastOpener?.focus?.(),0));
  show(0);
+  const approvedReviews=JSON.parse(localStorage.getItem('sts_approved_reviews_v1')||'[]');
+  approvedReviews.forEach(x=>{const card=document.createElement('article');card.className='testimonial-card';const stars=document.createElement('div');stars.className='stars';stars.textContent='★★★★★';const msg=document.createElement('p');msg.textContent=x.message;const who=document.createElement('b');who.textContent=x.name;const kind=document.createElement('small');kind.textContent=x.type;card.append(stars,msg,who,kind);document.getElementById('approvedReviews')?.appendChild(card);});
+  document.getElementById('reviewForm')?.addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget,review={id:'REV-'+Date.now(),name:f.elements.name.value.trim(),type:f.elements.type.value,message:f.elements.message.value.trim(),status:'در انتظار تأیید',createdAt:new Date().toISOString()};if(!review.name||!review.message)return;const key='sts_pending_reviews_v1',rows=JSON.parse(localStorage.getItem(key)||'[]');rows.unshift(review);localStorage.setItem(key,JSON.stringify(rows));document.getElementById('reviewFeedback').textContent='نظر شما ثبت شد و پس از تأیید مدیریت نمایش داده می‌شود.';f.reset();});
 })();</script>
  
 <div class="mobile-nav" id="mobileNav" aria-hidden="true">
