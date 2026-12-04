@@ -22,7 +22,7 @@
     <button data-page="experts">کارشناسان</button>
     <button data-page="dealers">نمایشگاه‌ها</button>
     <button data-page="vehicles">خودروها</button>
-    <button data-page="reviews">نظرات مشتریان</button>
+    <button data-page="reviews">نظرات مشتریان</button>\n    <button data-page="support">پشتیبانی سایت</button>
   </nav>
   <div class="side-note">سرعت، امنیت، شفافیت<br>نسخه پیش‌نمایش رابط مدیریت</div>
 </aside>
@@ -74,7 +74,7 @@
     <div class="empty"><b>موجودی خودروها خالی است</b>خودروهای ثبت‌شده توسط نمایشگاه‌ها، مشخصات کارشناسی، تصاویر و آخرین قیمت در این بخش قرار می‌گیرند.</div>
   </div></section>
 
-  <section class="page" id="reviews"><div class="section">
+  <section class="page" id="support"><div class="section"><div class="section-head"><h2>گفتگوهای پشتیبانی</h2><button class="btn" type="button" id="stwSupportReload">به‌روزرسانی</button></div><div id="stwSupportThreads"><div class="empty">هنوز پیامی دریافت نشده است.</div></div></div></section>\n\n  <section class="page" id="reviews"><div class="section">
     <div class="section-head"><h2>نظرات مشتریان</h2></div>
     <div id="stwReviews"><div class="empty">هنوز نظری ثبت نشده است.</div></div>
   </div></section>
@@ -82,7 +82,7 @@
 </main>
 </div>
 <script>
-const titles={dashboard:"نمای کلی",requests:"درخواست‌های مشتریان",experts:"مدیریت کارشناسان",dealers:"نمایشگاه‌ها",vehicles:"مدیریت خودروها",reviews:"نظرات مشتریان"};
+const titles={dashboard:"نمای کلی",requests:"درخواست‌های مشتریان",experts:"مدیریت کارشناسان",dealers:"نمایشگاه‌ها",vehicles:"مدیریت خودروها",reviews:"نظرات مشتریان",support:"پشتیبانی سایت"};
 function openPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));document.getElementById("heading").textContent=titles[id]||titles.dashboard}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.go)));
@@ -137,7 +137,22 @@ function stwLoadReviews(){
  box.querySelectorAll('[data-approve-review]').forEach(b=>b.addEventListener('click',()=>{const p=stwRead(STW_PENDING_REVIEWS),i=Number(b.dataset.approveReview);if(!p[i])return;const ok=stwRead(STW_APPROVED_REVIEWS);ok.unshift(p[i]);p.splice(i,1);localStorage.setItem(STW_APPROVED_REVIEWS,JSON.stringify(ok));localStorage.setItem(STW_PENDING_REVIEWS,JSON.stringify(p));stwLoadReviews();}));
  box.querySelectorAll('[data-reject-review]').forEach(b=>b.addEventListener('click',()=>{const p=stwRead(STW_PENDING_REVIEWS);p.splice(Number(b.dataset.rejectReview),1);localStorage.setItem(STW_PENDING_REVIEWS,JSON.stringify(p));stwLoadReviews();}));
 }
-function stwRefreshAll(){stwLoadRequests();stwLoadReviews();}
+function stwRefreshAll(){stwLoadRequests();stwLoadReviews();stwLoadSupport();}\n
+const STW_SUPPORT_KEY='sts_support_messages_v1';
+function stwSupportRead(){try{return JSON.parse(localStorage.getItem(STW_SUPPORT_KEY)||'[]')}catch(e){return[]}}
+function stwLoadSupport(){
+ const all=stwSupportRead(),groups={};all.forEach(m=>{(groups[m.phone]||(groups[m.phone]=[])).push(m);});
+ const box=document.getElementById('stwSupportThreads');if(!box)return;
+ const phones=Object.keys(groups).sort((a,b)=>groups[b].slice(-1)[0].createdAt.localeCompare(groups[a].slice(-1)[0].createdAt));
+ if(!phones.length){box.innerHTML='<div class="empty">هنوز پیامی دریافت نشده است.</div>';return;}
+ box.innerHTML=phones.map(phone=>{const rows=groups[phone],last=rows[rows.length-1],name=last.name||phone;
+  return '<article style="border:1px solid #29415f;background:#102238;border-radius:14px;padding:16px;margin:12px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+stwEsc(name)+' · '+stwEsc(phone)+'</b><small>'+stwEsc(last.createdAt||'')+'</small></div><div style="max-height:230px;overflow:auto;margin:12px 0;padding:10px;background:#09172b;border-radius:10px">'+rows.map(m=>'<p style="padding:9px 12px;border-radius:10px;background:'+(m.role==='admin'?'#193d5e':'#172b42')+'"><b>'+(m.role==='admin'?'پشتیبانی':'مشتری')+':</b> '+stwEsc(m.text)+'</p>').join('')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap"><textarea data-support-reply="'+stwEsc(phone)+'" placeholder="پاسخ به مشتری..." style="flex:1;min-width:220px;min-height:65px;background:#09172b;color:#fff;border:1px solid #29415f;border-radius:9px;padding:10px"></textarea><button class="btn primary" data-support-send="'+stwEsc(phone)+'">ارسال پاسخ</button></div></article>';
+ }).join('');
+ box.querySelectorAll('[data-support-send]').forEach(btn=>btn.addEventListener('click',()=>{const phone=btn.dataset.supportSend,field=box.querySelector('[data-support-reply="'+phone+'"]'),msg=field.value.trim();if(!msg)return;const rows=stwSupportRead();rows.push({id:'MSG-'+Date.now(),phone,name:groups[phone][0].name||phone,text:msg,role:'admin',createdAt:new Date().toISOString()});localStorage.setItem(STW_SUPPORT_KEY,JSON.stringify(rows));stwLoadSupport();}));
+}
+document.getElementById('stwSupportReload')?.addEventListener('click',stwLoadSupport);
+window.addEventListener('storage',e=>{if(e.key===STW_SUPPORT_KEY)stwLoadSupport();});
+
 document.getElementById('stwSearch')?.addEventListener('input',stwLoadRequests);
 document.getElementById('stwReload')?.addEventListener('click',stwRefreshAll);
 document.querySelectorAll('[data-save-status]').forEach(b=>b.addEventListener('click',()=>stwUpdateStatus(Number(b.dataset.saveStatus))));
