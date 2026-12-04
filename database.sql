@@ -20,10 +20,10 @@ with check (request_type in ('فروش خودرو','معاوضه خودرو','خ
 -- Replace this email with the exact admin email before running.
 drop policy if exists "admin reads requests" on public.requests;
 create policy "admin reads requests" on public.requests for select to authenticated
-using ((auth.jwt()->>'email')='REPLACE_WITH_ADMIN_EMAIL');
+using ((auth.jwt()->>'email')='Farbudhajian5@gmail.com');
 drop policy if exists "admin updates requests" on public.requests;
 create policy "admin updates requests" on public.requests for update to authenticated
-using ((auth.jwt()->>'email')='REPLACE_WITH_ADMIN_EMAIL')
-with check ((auth.jwt()->>'email')='REPLACE_WITH_ADMIN_EMAIL');
+using ((auth.jwt()->>'email')='Farbudhajian5@gmail.com')
+with check ((auth.jwt()->>'email')='Farbudhajian5@gmail.com');
 grant insert on public.requests to anon, authenticated;
 grant select, update on public.requests to authenticated;
