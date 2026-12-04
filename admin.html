@@ -137,7 +137,8 @@ function stwLoadReviews(){
  box.querySelectorAll('[data-approve-review]').forEach(b=>b.addEventListener('click',()=>{const p=stwRead(STW_PENDING_REVIEWS),i=Number(b.dataset.approveReview);if(!p[i])return;const ok=stwRead(STW_APPROVED_REVIEWS);ok.unshift(p[i]);p.splice(i,1);localStorage.setItem(STW_APPROVED_REVIEWS,JSON.stringify(ok));localStorage.setItem(STW_PENDING_REVIEWS,JSON.stringify(p));stwLoadReviews();}));
  box.querySelectorAll('[data-reject-review]').forEach(b=>b.addEventListener('click',()=>{const p=stwRead(STW_PENDING_REVIEWS);p.splice(Number(b.dataset.rejectReview),1);localStorage.setItem(STW_PENDING_REVIEWS,JSON.stringify(p));stwLoadReviews();}));
 }
-function stwRefreshAll(){stwLoadRequests();stwLoadReviews();stwLoadSupport();}\n
+function stwRefreshAll(){stwLoadRequests();stwLoadReviews();stwLoadSupport();}
+
 const STW_SUPPORT_KEY='sts_support_messages_v1';
 function stwSupportRead(){try{return JSON.parse(localStorage.getItem(STW_SUPPORT_KEY)||'[]')}catch(e){return[]}}
 function stwLoadSupport(){
