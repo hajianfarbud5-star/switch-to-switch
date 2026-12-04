@@ -7,7 +7,7 @@
 <title>پنل مدیریت | سوییچ به سوییچ</title>
 <style>
 :root{--bg:#081326;--panel:#101f38;--panel2:#142642;--line:#263b5b;--text:#f4f7fc;--muted:#9fb0c9;--blue:#4d8dff;--gold:#d6b36a;--green:#47c99a}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#071225,#0b1b33 55%,#081326);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}button,input{font:inherit}.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:#09172b;border-left:1px solid var(--line);padding:25px 17px;position:sticky;top:0;height:100vh}.brand{font-weight:800;font-size:19px;line-height:1.8}.brand span{display:block;color:var(--gold);font-size:12px;font-weight:400}.nav{margin-top:35px;display:grid;gap:8px}.nav button{border:1px solid transparent;background:transparent;color:#c7d3e5;text-align:right;padding:13px;border-radius:12px;cursor:pointer}.nav button.active,.nav button:hover{background:#172c4b;border-color:#29466d;color:white}.side-note{position:absolute;bottom:20px;right:17px;left:17px;color:var(--muted);font-size:11px;line-height:2}.main{padding:28px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.eyebrow{color:var(--gold);font-size:12px}.top h1{margin:7px 0;font-size:25px}.sub{color:var(--muted);font-size:13px}.tag{border:1px solid #765f34;background:#2c2619;color:#e8c77f;border-radius:30px;padding:9px 13px;font-size:12px;white-space:nowrap}.notice{border:1px solid #725c32;background:#282317;color:#e8d5a9;padding:13px 16px;border-radius:13px;line-height:1.9;font-size:12px;margin-bottom:22px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat,.section{background:linear-gradient(145deg,#122541,#0f1e35);border:1px solid var(--line);border-radius:16px}.stat{padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin:12px 0 4px}.stat em{font-style:normal;color:var(--muted);font-size:11px}.section{margin-top:18px;padding:20px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.section h2{font-size:16px;margin:0}.tools{display:flex;gap:9px;flex-wrap:wrap}.search{background:#09172b;border:1px solid var(--line);border-radius:10px;color:white;padding:10px 12px;min-width:210px}.filter{background:#172c4b;color:#dce7f7;border:1px solid #2b4569;padding:9px 13px;border-radius:10px;cursor:pointer}.empty{border:1px dashed #395071;border-radius:13px;text-align:center;padding:36px 15px;color:var(--muted);line-height:2}.empty b{display:block;color:#eaf1fc;font-size:14px;margin-bottom:5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.quick{display:flex;align-items:center;justify-content:space-between;padding:14px;border:1px solid var(--line);border-radius:12px;margin-top:9px;color:#dbe6f5}.quick span{color:var(--muted);font-size:12px}.page{display:none}.page.active{display:block}.foot{color:#7186a5;font-size:11px;text-align:center;margin:24px 0 8px}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#071225,#0b1b33 55%,#081326);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}button,input{font:inherit}.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:#09172b;border-left:1px solid var(--line);padding:25px 17px;position:sticky;top:0;height:100vh}.brand{font-weight:800;font-size:19px;line-height:1.8}.brand span{display:block;color:var(--gold);font-size:12px;font-weight:400}.nav{margin-top:35px;display:grid;gap:8px}.nav button{border:1px solid transparent;background:transparent;color:#c7d3e5;text-align:right;padding:13px;border-radius:12px;cursor:pointer}.nav button.active,.nav button:hover{background:#172c4b;border-color:#29466d;color:white}.side-note{position:absolute;bottom:20px;right:17px;left:17px;color:var(--muted);font-size:11px;line-height:2}.main{padding:28px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.top-actions a{display:inline-block;text-decoration:none;border:1px solid #365783;background:#172c4b;color:#fff;padding:9px 12px;border-radius:10px;font-size:12px}.eyebrow{color:var(--gold);font-size:12px}.top h1{margin:7px 0;font-size:25px}.sub{color:var(--muted);font-size:13px}.tag{border:1px solid #765f34;background:#2c2619;color:#e8c77f;border-radius:30px;padding:9px 13px;font-size:12px;white-space:nowrap}.notice{border:1px solid #725c32;background:#282317;color:#e8d5a9;padding:13px 16px;border-radius:13px;line-height:1.9;font-size:12px;margin-bottom:22px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat,.section{background:linear-gradient(145deg,#122541,#0f1e35);border:1px solid var(--line);border-radius:16px}.stat{padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin:12px 0 4px}.stat em{font-style:normal;color:var(--muted);font-size:11px}.section{margin-top:18px;padding:20px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.section h2{font-size:16px;margin:0}.tools{display:flex;gap:9px;flex-wrap:wrap}.search{background:#09172b;border:1px solid var(--line);border-radius:10px;color:white;padding:10px 12px;min-width:210px}.filter{background:#172c4b;color:#dce7f7;border:1px solid #2b4569;padding:9px 13px;border-radius:10px;cursor:pointer}.empty{border:1px dashed #395071;border-radius:13px;text-align:center;padding:36px 15px;color:var(--muted);line-height:2}.empty b{display:block;color:#eaf1fc;font-size:14px;margin-bottom:5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.quick{display:flex;align-items:center;justify-content:space-between;padding:14px;border:1px solid var(--line);border-radius:12px;margin-top:9px;color:#dbe6f5}.quick span{color:var(--muted);font-size:12px}.page{display:none}.page.active{display:block}.foot{color:#7186a5;font-size:11px;text-align:center;margin:24px 0 8px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:relative;height:auto;padding:14px}.brand{font-size:16px}.nav{display:flex;overflow:auto;margin-top:12px}.nav button{white-space:nowrap;padding:10px}.side-note{display:none}.main{padding:17px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.top h1{font-size:21px}}
 @media(max-width:420px){.top{align-items:flex-start;flex-direction:column}.stat{padding:14px}.stat strong{font-size:23px}.search{min-width:0;width:100%}}
 </style>
@@ -33,19 +33,19 @@
 <p id="stwAuthMsg" aria-live="polite"></p></section><main id="stwAdminMain" style="display:none" class="main">
   <header class="top">
     <div><div class="eyebrow">مدیریت سوییچ به سوییچ</div><h1 id="heading">نمای کلی</h1><div class="sub">مرکز پیگیری درخواست‌ها و عملیات مجموعه</div></div>
-    <div class="tag">پیش‌نمایش — بدون اتصال به داده واقعی</div>
+    <div><div class="tag">پنل‌های متصل در همین مرورگر</div><div class="top-actions" style="margin-top:9px"><a href="expert.html">پنل کارشناسی</a><a href="index.html">سایت مشتری</a></div></div>
   </header>
-  <div class="notice"><b>توجه:</b> نسخه فعلی بدون پایگاه داده مرکزی کار می‌کند. درخواست‌ها فقط در حافظه همین مرورگر ذخیره می‌شوند؛ بنابراین از دستگاه یا مرورگر دیگر قابل مشاهده نیستند و این ورود، امنیت مدیریتی واقعی ندارد.</div>
+  <div class="notice"><b>توجه:</b> نسخه فعلی بدون پایگاه داده مرکزی کار می‌کند. اطلاعات سایت، مدیریت و کارشناسی در همین مرورگر از طریق حافظه مشترک به هم متصل‌اند؛ از گوشی یا مرورگر دیگر همگام نمی‌شوند. ورود این نسخه آزمایشی، احراز هویت امن نیست.</div>
 
   <section class="page active" id="dashboard">
     <div class="stats">
-      <div class="stat"><small>درخواست‌های جدید</small><strong>۰</strong><em>در انتظار بررسی</em></div>
-      <div class="stat"><small>در حال کارشناسی</small><strong>۰</strong><em>پرونده فعال</em></div>
-      <div class="stat"><small>معاملات در جریان</small><strong>۰</strong><em>در حال پیگیری</em></div>
-      <div class="stat"><small>نظرات در انتظار تأیید</small><strong>۰</strong><em>برای انتشار عمومی</em></div>
+      <div class="stat"><small>درخواست‌های جدید</small><strong id="statNew">۰</strong><em>در انتظار بررسی</em></div>
+      <div class="stat"><small>در حال کارشناسی</small><strong id="statInspect">۰</strong><em>پرونده فعال</em></div>
+      <div class="stat"><small>معاملات در جریان</small><strong id="statDeals">۰</strong><em>در حال پیگیری</em></div>
+      <div class="stat"><small>نظرات در انتظار تأیید</small><strong id="statReviews">۰</strong><em>برای انتشار عمومی</em></div>
     </div>
     <div class="grid2">
-      <div class="section"><div class="section-head"><h2>آخرین درخواست‌ها</h2><button class="filter" data-go="requests">مشاهده درخواست‌ها</button></div><div class="empty"><b>هنوز درخواستی متصل نشده است</b>پس از راه‌اندازی پایگاه داده، درخواست‌های ثبت‌شده مشتریان در این قسمت دیده می‌شوند.</div></div>
+      <div class="section"><div class="section-head"><h2>آخرین درخواست‌ها</h2><button class="filter" data-go="requests">مشاهده درخواست‌ها</button></div><div id="stwLatest"><div class="empty"><b>هنوز درخواستی ثبت نشده است</b>درخواست‌های سایت در این قسمت ظاهر می‌شوند.</div></div></div>
       <div class="section"><div class="section-head"><h2>دسترسی سریع</h2></div>
         <div class="quick"><div>پرونده‌های مشتریان<br><span>ثبت، بررسی و تغییر وضعیت</span></div><span>۰ پرونده</span></div>
         <div class="quick"><div>کارشناسان<br><span>تخصیص و پیگیری کارشناسی</span></div><span>۰ نفر</span></div>
@@ -55,7 +55,7 @@
   </section>
 
   <section class="page" id="requests"><div class="section">
-    <div class="section-head"><h2>درخواست‌های مشتریان</h2><div class="tools"><input class="search" placeholder="جست‌وجوی نام یا شماره تماس" disabled><button class="filter" disabled>فیلتر وضعیت</button></div></div>
+    <div class="section-head"><h2>درخواست‌های مشتریان</h2><div class="tools"><input class="search" id="stwSearch" placeholder="جست‌وجوی نام، موبایل یا کد پرونده"><button class="filter" id="stwReload">به‌روزرسانی</button></div></div>
     <div id="stwRequests"><div class="empty">برای دریافت درخواست‌ها وارد پنل شوید.</div></div>
   </div></section>
 
@@ -76,9 +76,9 @@
 
   <section class="page" id="reviews"><div class="section">
     <div class="section-head"><h2>نظرات مشتریان</h2></div>
-    <div class="empty"><b>نظری برای بررسی وجود ندارد</b>نظرات ارسالی مشتریان پس از اتصال سرور در این بخش نمایش داده می‌شوند و فقط پس از تأیید مدیر در سایت عمومی منتشر خواهند شد.</div>
+    <div id="stwReviews"><div class="empty">هنوز نظری ثبت نشده است.</div></div>
   </div></section>
-  <div class="foot">سوییچ به سوییچ — پنل مدیریت | نسخه طراحی اولیه</div>
+  <div class="foot">سوییچ به سوییچ — پنل مدیریت | اطلاعات محلی همین مرورگر</div>
 </main>
 </div>
 <script>
@@ -88,8 +88,10 @@ document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",(
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.go)));
 </script>
 <script>
+const STW_REQUESTS_KEY='sts_admin_requests_v1', STW_REPORTS_KEY='sts_inspection_reports_v1', STW_PENDING_REVIEWS='sts_pending_reviews_v1', STW_APPROVED_REVIEWS='sts_approved_reviews_v1';
 let stwRequestRows=[];
-const STW_REQUESTS_KEY='sts_admin_requests_v1';
+const stwEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stwRead=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}};
 document.getElementById('stwLoginBtn').addEventListener('click',()=>stwShowAdmin());
 document.getElementById('stwLogoutBtn').addEventListener('click',()=>{
  document.getElementById('stwAdminMain').style.display='none';
@@ -98,25 +100,47 @@ document.getElementById('stwLogoutBtn').addEventListener('click',()=>{
 function stwShowAdmin(){
  document.getElementById('stwAuth').style.display='none';
  document.getElementById('stwAdminMain').style.display='block';
- stwLoadRequests();
+ stwRefreshAll();
 }
-function stwEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function stwLoadRequests(){
+ stwRequestRows=stwRead(STW_REQUESTS_KEY);
+ const reports=stwRead(STW_REPORTS_KEY);
+ const q=(document.getElementById('stwSearch')?.value||'').trim().toLowerCase();
+ const rows=stwRequestRows.filter(r=>[r.id,r.firstName,r.lastName,r.phone,r.type].join(' ').toLowerCase().includes(q));
  const box=document.getElementById('stwRequests');
- try{stwRequestRows=JSON.parse(localStorage.getItem(STW_REQUESTS_KEY)||'[]');}
- catch(e){stwRequestRows=[];}
- if(!stwRequestRows.length){box.innerHTML='<div class="empty">هنوز درخواستی در این مرورگر ثبت نشده است.</div>';return;}
- box.innerHTML=stwRequestRows.map((r,i)=>'<article class="quick" style="display:block;margin:10px 0;padding:14px"><b>'+stwEsc(r.id||'')+' — '+stwEsc(r.type||'')+'</b><p>'+stwEsc((r.firstName||'')+' '+(r.lastName||''))+' | '+stwEsc(r.phone||'')+'</p><p>'+stwEsc((r.vehicles||[]).map(v=>v.label+': '+v.value).join(' | '))+'</p><small>'+stwEsc(r.createdAt||'')+'</small><p><label>وضعیت <select id="stwStatus'+i+'"><option>جدید</option><option>در حال کارشناسی</option><option>معامله داره انجام میشه</option><option>در حال عقد قرارداد</option><option>تسویه شد</option></select></label> <button onclick="stwUpdateStatus('+i+')">ذخیره وضعیت</button></p></article>').join('');
- stwRequestRows.forEach((r,i)=>{const el=document.getElementById('stwStatus'+i);if(el)el.value=r.status||'جدید';});
- const total=document.querySelector('#dashboard .stat strong');
- if(total)total.textContent=String(stwRequestRows.length);
+ if(!rows.length){box.innerHTML='<div class="empty"><b>درخواستی پیدا نشد</b>ابتدا از سایت مشتری یک درخواست آزمایشی ثبت کن.</div>';}
+ else box.innerHTML=rows.map(r=>{
+  const report=reports.find(x=>x.caseId===r.id);
+  const i=stwRequestRows.findIndex(x=>x.id===r.id);
+  return '<article class="quick" style="display:block;margin:10px 0;padding:14px"><b>'+stwEsc(r.id||'')+' — '+stwEsc(r.type||'درخواست')+'</b><p>'+stwEsc((r.firstName||'')+' '+(r.lastName||''))+' | '+stwEsc(r.phone||'')+'</p><p>'+stwEsc((r.vehicles||[]).map(v=>(v.label||'')+': '+(v.value||'')).join(' | '))+'</p><small>ثبت: '+stwEsc(r.createdAt||'')+' | وضعیت: '+stwEsc(r.status||'جدید')+'</small><p><label>تغییر وضعیت <select data-status="'+i+'"><option>جدید</option><option>در حال کارشناسی</option><option>معامله داره انجام میشه</option><option>در حال عقد قرارداد</option><option>تسویه شد</option></select></label> <button class="filter" data-save-status="'+i+'">ذخیره وضعیت</button> <a href="expert.html" style="color:#9fc4ff;margin-right:8px">ارسال به پنل کارشناسی</a></p>'+(report?'<div style="border-top:1px solid #263b5b;padding-top:10px"><b>گزارش کارشناسی ثبت شده</b><p>نتیجه: '+stwEsc(report.result||'')+' | کارکرد: '+stwEsc(report.mileage||'')+' | رنگ: '+stwEsc(report.color||'')+'</p><p>'+stwEsc(report.defects||'')+'</p></div>':'<small>گزارش کارشناسی هنوز ثبت نشده است.</small>')+'</article>';
+ }).join('');
+ rows.forEach(r=>{const i=stwRequestRows.findIndex(x=>x.id===r.id);const el=box.querySelector('[data-status="'+i+'"]');if(el)el.value=r.status||'جدید';});
+ const latest=document.getElementById('stwLatest');
+ if(latest){const top=stwRequestRows.slice(0,4);latest.innerHTML=top.length?top.map(r=>'<div class="quick"><div><b>'+stwEsc(r.firstName||'')+' '+stwEsc(r.lastName||'')+'</b><br><span>'+stwEsc(r.id)+' · '+stwEsc(r.type||'')+' · '+stwEsc(r.status||'جدید')+'</span></div><button class="filter" data-open-requests>جزئیات</button></div>').join(''):'<div class="empty"><b>هنوز درخواستی ثبت نشده است</b>درخواست‌های سایت در این قسمت ظاهر می‌شوند.</div>';latest.querySelectorAll('[data-open-requests]').forEach(b=>b.addEventListener('click',()=>openPage('requests')));}
+ const count=(s)=>stwRequestRows.filter(r=>(r.status||'جدید')===s).length;
+ document.getElementById('statNew').textContent=count('جدید').toLocaleString('fa-IR');
+ document.getElementById('statInspect').textContent=count('در حال کارشناسی').toLocaleString('fa-IR');
+ document.getElementById('statDeals').textContent=stwRequestRows.filter(r=>['معامله داره انجام میشه','در حال عقد قرارداد'].includes(r.status)).length.toLocaleString('fa-IR');
 }
 function stwUpdateStatus(i){
- const rows=JSON.parse(localStorage.getItem(STW_REQUESTS_KEY)||'[]');
- if(!rows[i])return;
- rows[i].status=document.getElementById('stwStatus'+i).value;
+ const rows=stwRead(STW_REQUESTS_KEY);if(!rows[i])return;
+ rows[i].status=document.querySelector('[data-status="'+i+'"]').value;
+ rows[i].updatedAt=new Date().toISOString();
  localStorage.setItem(STW_REQUESTS_KEY,JSON.stringify(rows));
- alert('وضعیت در همین مرورگر ذخیره شد.');
- stwLoadRequests();
+ stwRefreshAll();
 }
+function stwLoadReviews(){
+ const pending=stwRead(STW_PENDING_REVIEWS),approved=stwRead(STW_APPROVED_REVIEWS);
+ document.getElementById('statReviews').textContent=pending.length.toLocaleString('fa-IR');
+ const box=document.getElementById('stwReviews');
+ box.innerHTML=pending.length?pending.map((r,i)=>'<article class="quick" style="display:block;margin:10px 0;padding:14px"><b>'+stwEsc(r.name||'مشتری')+'</b><p>'+stwEsc(r.message||'')+'</p><small>'+stwEsc(r.createdAt||'')+'</small><p><button class="filter" data-approve-review="'+i+'">تأیید و انتشار در سایت</button> <button class="filter" data-reject-review="'+i+'">رد نظر</button></p></article>').join(''):'<div class="empty">نظری برای بررسی وجود ندارد.</div>';
+ box.querySelectorAll('[data-approve-review]').forEach(b=>b.addEventListener('click',()=>{const p=stwRead(STW_PENDING_REVIEWS),i=Number(b.dataset.approveReview);if(!p[i])return;const ok=stwRead(STW_APPROVED_REVIEWS);ok.unshift(p[i]);p.splice(i,1);localStorage.setItem(STW_APPROVED_REVIEWS,JSON.stringify(ok));localStorage.setItem(STW_PENDING_REVIEWS,JSON.stringify(p));stwLoadReviews();}));
+ box.querySelectorAll('[data-reject-review]').forEach(b=>b.addEventListener('click',()=>{const p=stwRead(STW_PENDING_REVIEWS);p.splice(Number(b.dataset.rejectReview),1);localStorage.setItem(STW_PENDING_REVIEWS,JSON.stringify(p));stwLoadReviews();}));
+}
+function stwRefreshAll(){stwLoadRequests();stwLoadReviews();}
+document.getElementById('stwSearch')?.addEventListener('input',stwLoadRequests);
+document.getElementById('stwReload')?.addEventListener('click',stwRefreshAll);
+document.querySelectorAll('[data-save-status]').forEach(b=>b.addEventListener('click',()=>stwUpdateStatus(Number(b.dataset.saveStatus))));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-save-status]');if(b)stwUpdateStatus(Number(b.dataset.saveStatus));});
+window.addEventListener('storage',e=>{if([STW_REQUESTS_KEY,STW_REPORTS_KEY,STW_PENDING_REVIEWS,STW_APPROVED_REVIEWS].includes(e.key))stwRefreshAll();});
 </script></body>
