@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1730">
+<title>پنل مدیریت | سوییچ به سوییچ</title>
+<style>
+:root{--bg:#081326;--panel:#101f38;--panel2:#142642;--line:#263b5b;--text:#f4f7fc;--muted:#9fb0c9;--blue:#4d8dff;--gold:#d6b36a;--green:#47c99a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#071225,#0b1b33 55%,#081326);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}button,input{font:inherit}.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:#09172b;border-left:1px solid var(--line);padding:25px 17px;position:sticky;top:0;height:100vh}.brand{font-weight:800;font-size:19px;line-height:1.8}.brand span{display:block;color:var(--gold);font-size:12px;font-weight:400}.nav{margin-top:35px;display:grid;gap:8px}.nav button{border:1px solid transparent;background:transparent;color:#c7d3e5;text-align:right;padding:13px;border-radius:12px;cursor:pointer}.nav button.active,.nav button:hover{background:#172c4b;border-color:#29466d;color:white}.side-note{position:absolute;bottom:20px;right:17px;left:17px;color:var(--muted);font-size:11px;line-height:2}.main{padding:28px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.eyebrow{color:var(--gold);font-size:12px}.top h1{margin:7px 0;font-size:25px}.sub{color:var(--muted);font-size:13px}.tag{border:1px solid #765f34;background:#2c2619;color:#e8c77f;border-radius:30px;padding:9px 13px;font-size:12px;white-space:nowrap}.notice{border:1px solid #725c32;background:#282317;color:#e8d5a9;padding:13px 16px;border-radius:13px;line-height:1.9;font-size:12px;margin-bottom:22px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat,.section{background:linear-gradient(145deg,#122541,#0f1e35);border:1px solid var(--line);border-radius:16px}.stat{padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin:12px 0 4px}.stat em{font-style:normal;color:var(--muted);font-size:11px}.section{margin-top:18px;padding:20px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.section h2{font-size:16px;margin:0}.tools{display:flex;gap:9px;flex-wrap:wrap}.search{background:#09172b;border:1px solid var(--line);border-radius:10px;color:white;padding:10px 12px;min-width:210px}.filter{background:#172c4b;color:#dce7f7;border:1px solid #2b4569;padding:9px 13px;border-radius:10px;cursor:pointer}.empty{border:1px dashed #395071;border-radius:13px;text-align:center;padding:36px 15px;color:var(--muted);line-height:2}.empty b{display:block;color:#eaf1fc;font-size:14px;margin-bottom:5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.quick{display:flex;align-items:center;justify-content:space-between;padding:14px;border:1px solid var(--line);border-radius:12px;margin-top:9px;color:#dbe6f5}.quick span{color:var(--muted);font-size:12px}.page{display:none}.page.active{display:block}.foot{color:#7186a5;font-size:11px;text-align:center;margin:24px 0 8px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:relative;height:auto;padding:14px}.brand{font-size:16px}.nav{display:flex;overflow:auto;margin-top:12px}.nav button{white-space:nowrap;padding:10px}.side-note{display:none}.main{padding:17px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.top h1{font-size:21px}}
+@media(max-width:420px){.top{align-items:flex-start;flex-direction:column}.stat{padding:14px}.stat strong{font-size:23px}.search{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="side">
+  <div class="brand">سوییچ به سوییچ<span>پنل مدیریت سامانه</span></div>
+  <nav class="nav" aria-label="بخش‌های پنل">
+    <button class="active" data-page="dashboard">نمای کلی</button>
+    <button data-page="requests">درخواست‌های مشتریان</button>
+    <button data-page="experts">کارشناسان</button>
+    <button data-page="dealers">نمایشگاه‌ها</button>
+    <button data-page="vehicles">خودروها</button>
+    <button data-page="reviews">نظرات مشتریان</button>
+  </nav>
+  <div class="side-note">سرعت، امنیت، شفافیت<br>نسخه پیش‌نمایش رابط مدیریت</div>
+</aside>
+<main class="main">
+  <header class="top">
+    <div><div class="eyebrow">مدیریت سوییچ به سوییچ</div><h1 id="heading">نمای کلی</h1><div class="sub">مرکز پیگیری درخواست‌ها و عملیات مجموعه</div></div>
+    <div class="tag">پیش‌نمایش — بدون اتصال به داده واقعی</div>
+  </header>
+  <div class="notice"><b>توجه:</b> این صفحه فعلاً طراحی اولیه پنل است. هنوز به پایگاه داده و ورود امن مدیر متصل نیست؛ بنابراین هیچ درخواست، مشتری یا خودروی واقعی در آن ثبت یا نمایش داده نمی‌شود. پس از انتخاب و آزمایش سرور قابل‌دسترسی برای مشتریان، اتصال امن را انجام می‌دهیم.</div>
+
+  <section class="page active" id="dashboard">
+    <div class="stats">
+      <div class="stat"><small>درخواست‌های جدید</small><strong>۰</strong><em>در انتظار بررسی</em></div>
+      <div class="stat"><small>در حال کارشناسی</small><strong>۰</strong><em>پرونده فعال</em></div>
+      <div class="stat"><small>معاملات در جریان</small><strong>۰</strong><em>در حال پیگیری</em></div>
+      <div class="stat"><small>نظرات در انتظار تأیید</small><strong>۰</strong><em>برای انتشار عمومی</em></div>
+    </div>
+    <div class="grid2">
+      <div class="section"><div class="section-head"><h2>آخرین درخواست‌ها</h2><button class="filter" data-go="requests">مشاهده درخواست‌ها</button></div><div class="empty"><b>هنوز درخواستی متصل نشده است</b>پس از راه‌اندازی پایگاه داده، درخواست‌های ثبت‌شده مشتریان در این قسمت دیده می‌شوند.</div></div>
+      <div class="section"><div class="section-head"><h2>دسترسی سریع</h2></div>
+        <div class="quick"><div>پرونده‌های مشتریان<br><span>ثبت، بررسی و تغییر وضعیت</span></div><span>۰ پرونده</span></div>
+        <div class="quick"><div>کارشناسان<br><span>تخصیص و پیگیری کارشناسی</span></div><span>۰ نفر</span></div>
+        <div class="quick"><div>نمایشگاه‌ها<br><span>مدیریت همکاران و موجودی</span></div><span>۰ همکار</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="requests"><div class="section">
+    <div class="section-head"><h2>درخواست‌های مشتریان</h2><div class="tools"><input class="search" placeholder="جست‌وجوی نام یا شماره تماس" disabled><button class="filter" disabled>فیلتر وضعیت</button></div></div>
+    <div class="empty"><b>فهرست درخواست‌ها پس از اتصال سرور نمایش داده می‌شود</b>در این بخش درخواست‌های فروش، معاوضه و خرید به‌صورت ردیفی قرار می‌گیرند. با انتخاب هر ردیف، پرونده کامل و فضای ثبت یادداشت تیمی باز خواهد شد.</div>
+  </div></section>
+
+  <section class="page" id="experts"><div class="section">
+    <div class="section-head"><h2>مدیریت کارشناسان</h2></div>
+    <div class="empty"><b>هنوز کارشناس ثبت نشده است</b>فهرست کارشناسان، اطلاعات تماس، پرونده‌های ارجاع‌شده و وضعیت فعالیت در این قسمت مدیریت می‌شود.</div>
+  </div></section>
+
+  <section class="page" id="dealers"><div class="section">
+    <div class="section-head"><h2>نمایشگاه‌ها و همکاران</h2></div>
+    <div class="empty"><b>هنوز نمایشگاهی ثبت نشده است</b>پس از اتصال داده‌ها، با انتخاب هر نمایشگاه می‌توان خودروهای موجود و اطلاعات همکاری آن را دید.</div>
+  </div></section>
+
+  <section class="page" id="vehicles"><div class="section">
+    <div class="section-head"><h2>مدیریت خودروها</h2></div>
+    <div class="empty"><b>موجودی خودروها خالی است</b>خودروهای ثبت‌شده توسط نمایشگاه‌ها، مشخصات کارشناسی، تصاویر و آخرین قیمت در این بخش قرار می‌گیرند.</div>
+  </div></section>
+
+  <section class="page" id="reviews"><div class="section">
+    <div class="section-head"><h2>نظرات مشتریان</h2></div>
+    <div class="empty"><b>نظری برای بررسی وجود ندارد</b>نظرات ارسالی مشتریان پس از اتصال سرور در این بخش نمایش داده می‌شوند و فقط پس از تأیید مدیر در سایت عمومی منتشر خواهند شد.</div>
+  </div></section>
+  <div class="foot">سوییچ به سوییچ — پنل مدیریت | نسخه طراحی اولیه</div>
+</main>
+</div>
+<script>
+const titles={dashboard:"نمای کلی",requests:"درخواست‌های مشتریان",experts:"مدیریت کارشناسان",dealers:"نمایشگاه‌ها",vehicles:"مدیریت خودروها",reviews:"نظرات مشتریان"};
+function openPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));document.getElementById("heading").textContent=titles[id]||titles.dashboard}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.go)));
+</script>
+</body>
+</html>
