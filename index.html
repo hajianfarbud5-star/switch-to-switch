@@ -305,15 +305,12 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
 <header>
  <a class="logo" href="#"><span class="logo-mark">S↔</span><span style="color:#fff">Switchto<span>switch</span></span></a>
  <nav class="desktop-nav"><a href="#home">صفحه اصلی</a><a href="#services">خدمات</a><a href="#about">درباره ما</a><a href="#testimonials">نظرات مشتریان</a></nav>
- <div class="header-actions"><button class="outline login-trigger" data-login>ورود به حساب کاربری ♙</button><button class="gold-btn header-book" data-open>شروع رزرو</button><button class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false">☰</button></div>
+ <div class="header-actions"><button class="outline login-trigger" data-login>ورود به حساب کاربری ♙</button><button class="gold-btn header-book" data-open>شروع رزرو</button></div>
 </header>
 <main>
 <section class="hero" id="home"><div class="hero-content">
- <div class="eyebrow">SWITCHTOSWITCH / مسیر تازه معامله خودرو</div>
- <h1>سوییچ <span>تو</span> سوییچ</h1>
- <h2>سریع، مطمئن، حرفه‌ای</h2>
- <p>خرید، فروش یا معاوضه خودرو، با خیال راحت و در کوتاه‌ترین زمان. مسیر معامله‌ات را با یک درخواست ساده شروع کن.</p>
- <button class="gold-btn" data-open>شروع رزرو <span>←</span></button>
+ 
+ <h1>سوییچ <span>به</span> سوییچ</h1><h2>معاوضه‌ی هوشمندانه‌ی خودرو</h2><p>خرید، فروش و معاوضه خودرو؛ با امنیت، شفافیت و پیگیری روشن.</p><button class="gold-btn" data-open>ثبت درخواست <span>←</span></button>
 </div></section>
 <section class="booking" id="services">
  <div class="booking-head"><span>انتخاب نوع درخواست</span></div>
@@ -343,7 +340,7 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
 </section>
 <section class="cta" id="contact"><h2>آماده‌ای شروع کنیم؟</h2><p>نوع درخواستت را انتخاب کن؛ ادامه مسیر را با هم پیش می‌بریم.</p><button class="gold-btn" data-open>شروع رزرو ↙</button></section>
 <section class="testimonials wrap" id="testimonials">
- <div class="section-title"><div class="eyebrow">صدای همراهان ما</div><h2>تجربه مشتریان از Switchtoswitch</h2><p>نمونه‌های نمایشی برای نمایش ساختار بخش نظرات؛ نقل‌قول‌ها واقعی نیستند.</p></div>
+ <div class="section-title"><div class="eyebrow">صدای همراهان ما</div><h2>تجربه مشتریان از Switchtoswitch</h2><p>نظر و تجربه‌تان را با ما به اشتراک بگذارید.</p></div>
  <div class="testimonial-grid">
   <article class="testimonial-card"><div class="stars" aria-label="۵ از ۵">★★★★★</div><p>«فرآیند درخواست ساده و شفاف بود و از ابتدا می‌دانستم قدم بعدی چیست.»</p><div class="reviewer"><span class="avatar">م</span><div><b>مهدی رضایی</b><small>نمونه نمایشی · فروش خودرو</small></div></div></article>
   <article class="testimonial-card"><div class="stars" aria-label="۵ از ۵">★★★★★</div><p>«هماهنگی‌ها منظم بود و برای بررسی گزینه‌های معاوضه راهنمایی خوبی گرفتم.»</p><div class="reviewer"><span class="avatar">س</span><div><b>سارا احمدی</b><small>نمونه نمایشی · معاوضه خودرو</small></div></div></article>
@@ -479,7 +476,7 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
   const brand=addSelect(grid,'برند خودرو','brand-'+role,'ابتدا برند را انتخاب کنید');
   const model=addSelect(grid,'مدل / تیپ','model-'+role,'ابتدا برند را انتخاب کنید');
   const year=addSelect(grid,'سال ساخت','year-'+role,'ابتدا مدل را انتخاب کنید');
-  const fuel=addSelect(grid,'نوع سوخت','fuel-'+role,'ابتدا مدل را انتخاب کنید');
+  
   const mileage=addSelect(grid,'کارکرد (کیلومتر)','mileage-'+role,'انتخاب بازه کارکرد');
   mileage.dataset.vehicleProp='mileage';
   fillSelect(mileage,['صفر کیلومتر','کمتر از ۲۰ هزار','۲۰ تا ۵۰ هزار','۵۰ تا ۱۰۰ هزار','۱۰۰ تا ۱۵۰ هزار','۱۵۰ تا ۲۰۰ هزار','بیشتر از ۲۰۰ هزار','کارکرد دقیق مشخص نیست'].map(x=>({label:x,value:x})),'انتخاب بازه کارکرد');
@@ -504,7 +501,7 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
   const fieldStages=[
    {title:'انتخاب برند خودرو',fields:[brand]},
    {title:'انتخاب مدل خودرو',fields:[model]},
-   {title:'سال ساخت و نوع سوخت',fields:[year,fuel]},
+   {title:'انتخاب سال ساخت',fields:[year]},
    {title:'میزان کارکرد خودرو',fields:[mileage]},
    {title:'وضعیت و رنگ خودرو',fields:[condition,color]}
   ];
@@ -542,13 +539,13 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
    }catch(e){status.textContent='دریافت کاتالوگ آنلاین ممکن نشد. اتصال اینترنت یا دسترسی منبع داده را بررسی کنید.';}
   })();
   brand.addEventListener('change',async()=>{
-   reset(model,'در حال بارگذاری مدل‌ها…');reset(year,'ابتدا مدل را انتخاب کنید');[fuel].forEach(x=>reset(x,'ابتدا مدل را انتخاب کنید'));
+   reset(model,'در حال بارگذاری مدل‌ها…');reset(year,'ابتدا مدل را انتخاب کنید');
    if(!brand.value)return;status.textContent='در حال دریافت مدل‌های این برند…';
    try{const d=await vehicleData('/car/'+encodeURIComponent(brand.value));const rows=optionRows(d,'model');fillSelect(model,rows,'انتخاب مدل / تیپ');status.textContent=rows.length?'مدل‌ها بر اساس برند انتخاب‌شده بارگذاری شدند.':'برای این برند مدلی در کاتالوگ آنلاین پیدا نشد.';}catch(e){reset(model,'بارگذاری ناموفق بود');status.textContent='مدل‌ها بارگذاری نشدند؛ دوباره برند را انتخاب کنید.';}
   });
   model.addEventListener('change',async()=>{
    reset(year,'در حال دریافت سال‌های موجود…');
-   [fuel].forEach(x=>reset(x,'در انتظار انتخاب مدل'));
+   
    if(!model.value)return;
    status.textContent='در حال دریافت مشخصات و سال‌های همین مدل…';
    try{
@@ -559,13 +556,10 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
     rows.sort((a,b)=>Number(digits(a.value))-Number(digits(b.value)));
     fillSelect(year,rows,'انتخاب سال ساخت');
     const pick=(obj,keys,fallback)=>{for(const k of keys){if(Array.isArray(obj?.[k])&&obj[k].length)return obj[k].map(v=>typeof v==='object'?{label:String(v.name??v.title??v.label??v.value),value:String(v.value??v.id??v.name??v.title??v.label)}:{label:String(v),value:String(v)}).filter(x=>x.label&&x.value);}return fallback.map(x=>({label:x,value:x}));};
-    const fuels=pick(d,['fuelTypes','fuel_types','fuels','fuelOptions'],['بنزینی','دوگانه‌سوز','دیزلی','هیبرید','پلاگین هیبرید','برقی']);
-    fillSelect(fuel,fuels,'انتخاب نوع سوخت');
-    status.textContent='سال ساخت و نوع سوخت مربوط به مدل انتخابی بارگذاری شدند.';
+    status.textContent='سال‌های ساخت مربوط به مدل انتخابی بارگذاری شدند.';
    }catch(e){
     reset(year,'سال‌ها بارگذاری نشدند');
-    fillSelect(fuel,['بنزینی','دوگانه‌سوز','دیزلی','هیبرید','پلاگین هیبرید','برقی'].map(x=>({label:x,value:x})),'انتخاب نوع سوخت');
-    status.textContent='مشخصات قابل انتخاب شدند؛ دریافت سال‌های آنلاین این مدل ناموفق بود.';
+    status.textContent='سال‌های ساخت این مدل دریافت نشد؛ دوباره مدل را انتخاب کنید.';
    }
   });
   return box;
@@ -590,7 +584,7 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
  function vehicleValues(){
   const result=[];fieldHost.querySelectorAll('.vehicle-block').forEach(box=>{
    const role=box.dataset.vehicleRole;const get=id=>box.querySelector('#'+id+'-'+role);
-   [['برند',get('brand')],['مدل / تیپ',get('model')],['سال ساخت',get('year')],['نوع سوخت',get('fuel')],['کارکرد',get('mileage')],['وضعیت خودرو',get('condition')],['رنگ خودرو',get('color')]].forEach(([label,el])=>{if(el&&el.value)result.push([role==='current'?'خودروی فعلی - '+label:'خودروی موردنظر - '+label,el.selectedOptions?.[0]?.textContent||el.value]);});
+   [['برند',get('brand')],['مدل / تیپ',get('model')],['سال ساخت',get('year')],['کارکرد',get('mileage')],['وضعیت خودرو',get('condition')],['رنگ خودرو',get('color')]].forEach(([label,el])=>{if(el&&el.value)result.push([role==='current'?'خودروی فعلی - '+label:'خودروی موردنظر - '+label,el.selectedOptions?.[0]?.textContent||el.value]);});
   });
   fieldHost.querySelectorAll('[data-extra]').forEach(el=>{if(el.value)result.push([el.dataset.extra==='budget'?'بودجه / مابه‌التفاوت':el.dataset.extra==='payment'?'نوع پرداخت':el.dataset.extra,el.value]);});
   const details=fieldHost.querySelector('#details');if(details?.value)result.push(['توضیحات تکمیلی',details.value]);return result;
@@ -639,8 +633,7 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
  document.querySelectorAll('[data-login]').forEach(b=>b.addEventListener('click',()=>{openLogin();closeMenu();}));
  document.querySelectorAll('[data-login-close]').forEach(b=>b.addEventListener('click',closeLogin));
  login.addEventListener('click',e=>{if(e.target===login)closeLogin();});
- document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget,phone=f.elements.namedItem('phone').value.trim(),pass=f.elements.namedItem('password').value;const out=document.getElementById('loginFeedback');if(/^09\d{9}$/.test(phone)&&pass.length>=4){sessionStorage.setItem('sts_demo_user',phone);out.textContent='ورود نمایشی انجام شد. از این پس برای پشتیبانی نیازی به ورود دوباره شماره نیست.';}else{out.textContent='شماره موبایل یا رمز عبور معتبر نیست.';}});
- // Mobile menu
+ document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();const phone=e.currentTarget.elements.namedItem('phone').value.trim(),out=document.getElementById('loginFeedback'),host=document.getElementById('accountResults');host.innerHTML='';if(!/^09\\d{9}$/.test(phone)){out.textContent='شماره موبایل معتبر وارد کنید.';return;}const rows=JSON.parse(localStorage.getItem('sts_admin_requests_v1')||'[]').filter(x=>x.phone===phone);out.textContent=rows.length?'درخواست‌های مرتبط با این شماره:':'درخواستی با این شماره در این مرورگر پیدا نشد.';rows.forEach(x=>{const card=document.createElement('div');card.style.cssText='padding:14px;margin-top:10px;border:1px solid #444;border-radius:12px';const title=document.createElement('b');title.textContent=x.type+' · '+x.id;const state=document.createElement('p');state.textContent='وضعیت: '+(x.status||'جدید');card.append(title,state);host.appendChild(card);});});\n // Mobile menu
  const menu=document.getElementById('mobileNav'),toggle=document.querySelector('.menu-toggle');
  function closeMenu(){menu.classList.remove('open');menu.setAttribute('aria-hidden','true');toggle?.setAttribute('aria-expanded','false');}
  toggle?.addEventListener('click',()=>{const open=!menu.classList.contains('open');menu.classList.toggle('open',open);menu.setAttribute('aria-hidden',String(!open));toggle.setAttribute('aria-expanded',String(open));});
@@ -753,8 +746,7 @@ input:focus,select:focus{border-color:#d9ad5b!important;box-shadow:0 0 0 3px #d9
  <div class="login-panel" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <button class="dialog-close" type="button" data-login-close aria-label="بستن">×</button>
   <div class="eyebrow">SWITCHTOSWITCH / ACCOUNT</div><h2 id="loginTitle">ورود به حساب کاربری</h2><p>برای ادامه، شماره موبایل و رمز عبور خود را وارد کنید.</p>
-  <form id="loginForm" novalidate><label>شماره موبایل<input name="phone" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx" required></label><label>رمز عبور<input name="password" type="password" autocomplete="current-password" placeholder="رمز عبور" required minlength="4"></label><p class="form-feedback" id="loginFeedback" aria-live="polite"></p><button class="gold-btn" type="submit">ورود به حساب</button></form>
-  <small class="demo-note">نمایش رابط کاربری — ورود واقعی و احراز هویت در این نسخه فعال نیست.</small>
+  <form id="loginForm" novalidate><label>شماره موبایل ثبت‌شده<input name="phone" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx" required></label><p class="form-feedback" id="loginFeedback" aria-live="polite"></p><button class="gold-btn" type="submit">مشاهده وضعیت درخواست</button></form><div id="accountResults" aria-live="polite"></div><small class="demo-note">در این مرحله، وضعیت درخواست‌های ثبت‌شده روی همین مرورگر نمایش داده می‌شود؛ ورود پیامکی و دسترسی از دستگاه‌های دیگر با اتصال پایگاه داده فعال می‌شود.</small>
  </div>
 </div>
 </body></html>
